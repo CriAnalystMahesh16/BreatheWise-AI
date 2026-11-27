@@ -31,7 +31,7 @@ export const PersonalizedPlanView: React.FC<PersonalizedPlanViewProps> = ({
     } finally {
       setLoading(false);
     }
-  }, [latitude, longitude, profile]);
+  }, [latitude, longitude, profile, locationName]);
 
   useEffect(() => {
     fetchPlan();

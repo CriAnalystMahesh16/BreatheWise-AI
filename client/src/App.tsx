@@ -3,6 +3,7 @@ import { Header } from './components/Layout/Header';
 import { DataReliabilityBanner } from './components/Layout/DataReliabilityBanner';
 import { AQIGauge } from './components/AQIDisplay/AQIGauge';
 import { PollutantCard } from './components/AQIDisplay/PollutantCard';
+import { ExposureCalculator } from './components/Exposure/ExposureCalculator';
 import { HealthRecommendationsList } from './components/AQIDisplay/HealthRecommendationsList';
 import { ForecastTimeline } from './components/Forecast/ForecastTimeline';
 import { InteractiveAirMap } from './components/MapView/InteractiveAirMap';
@@ -137,6 +138,13 @@ export const App: React.FC = () => {
 
             {/* Pollutants Breakdown */}
             <PollutantCard pollutants={current.pollutants} />
+
+            {/* Personal Exposure & Inhalation Dose Calculator */}
+            <ExposureCalculator
+              pm25Value={
+                current.pollutants.find((p) => p.code.toLowerCase() === 'pm25')?.concentration ?? 25
+              }
+            />
 
             {/* Health Guidance by Population Segment */}
             <HealthRecommendationsList
