@@ -1,0 +1,27 @@
+{
+  "name": "breathewise-ai",
+  "version": "1.0.0",
+  "description": "BreatheWise AI - Hyper-local Air Quality & Respiratory Health Copilot",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "npm run dev --prefix client",
+    "start": "npm run start --prefix server",
+    "build:client": "npm run build --prefix client",
+    "build:server": "npm run build --prefix server",
+    "build": "npm run build:client && npm run build:server",
+    "test": "npm run test --prefix server && npm run test --prefix client",
+    "lint": "npm run lint --prefix server && npm run lint --prefix client",
+    "typecheck": "npm run typecheck --prefix server && npm run typecheck --prefix client"
+  },
+  "keywords": [
+    "air-quality",
+    "google-maps-platform",
+    "gemini-api",
+    "respiratory-health",
+    "aqi",
+    "hackathon"
+  ],
+  "author": "BreatheWise AI Team",
+  "license": "MIT"
+}
