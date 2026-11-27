@@ -11,8 +11,9 @@ describe('Sanitizer and Input Validation Schemas', () => {
   it('strips HTML and script tags from text inputs', () => {
     const malicious = '<script>alert("xss")</script>Hello <b>World</b>';
     const clean = sanitizeText(malicious);
-    expect(clean).toBe('alert("xss")Hello World');
+    expect(clean).toBe('Hello World');
     expect(clean).not.toContain('<script>');
+    expect(clean).not.toContain('alert');
   });
 
   it('clamps excessive input lengths', () => {

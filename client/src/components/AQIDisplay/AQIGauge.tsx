@@ -23,6 +23,7 @@ export const AQIGauge: React.FC<AQIGaugeProps> = ({ data }) => {
     <article
       className="bg-white dark:bg-slate-800 rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200 dark:border-slate-700/80 relative overflow-hidden transition-all"
       aria-labelledby="aqi-card-heading"
+      aria-label={ui.accessibleSummary}
     >
       <div className="flex flex-col md:flex-row items-center justify-between gap-6">
         {/* Left Side: Score & Gauge */}

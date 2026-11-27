@@ -120,7 +120,7 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({
             <span className="font-bold text-slate-800 dark:text-slate-200 block mb-2">
               Respiratory & Cardiovascular Conditions
             </span>
-            <div className="grid grid-cols-2 gap-2">
+            <div className="grid grid-cols-2 gap-2" role="group" aria-label="Respiratory and cardiovascular conditions">
               {[
                 { id: 'none', label: 'No Known Conditions' },
                 { id: 'asthma', label: 'Asthma (Bronchial)' },
@@ -133,6 +133,9 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({
                   <button
                     key={item.id}
                     type="button"
+                    role="checkbox"
+                    aria-checked={selected}
+                    aria-pressed={selected}
                     onClick={() => toggleCondition(item.id as HealthProfile['conditions'][number])}
                     className={`p-2.5 rounded-xl border text-left flex items-center justify-between transition ${
                       selected
@@ -153,7 +156,7 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({
             <span className="font-bold text-slate-800 dark:text-slate-200 block mb-2">
               Lifestyle & Vulnerability Factors
             </span>
-            <div className="grid grid-cols-2 gap-2">
+            <div className="grid grid-cols-2 gap-2" role="group" aria-label="Lifestyle vulnerability factors">
               {[
                 { id: 'athlete_outdoor', label: 'Outdoor Athlete / Runner' },
                 { id: 'parent_child', label: 'Parent / Caring for Child' },
@@ -166,6 +169,9 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({
                   <button
                     key={item.id}
                     type="button"
+                    role="checkbox"
+                    aria-checked={selected}
+                    aria-pressed={selected}
                     onClick={() => toggleLifestyle(item.id as HealthProfile['lifestyle'][number])}
                     className={`p-2.5 rounded-xl border text-left flex items-center justify-between transition ${
                       selected
@@ -186,11 +192,13 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({
             <span className="font-bold text-slate-800 dark:text-slate-200 block mb-2">
               Subjective Sensitivity to Air Pollution
             </span>
-            <div className="grid grid-cols-3 gap-2">
+            <div className="grid grid-cols-3 gap-2" role="radiogroup" aria-label="Subjective sensitivity level">
               {(['low', 'moderate', 'high'] as const).map(lvl => (
                 <button
                   key={lvl}
                   type="button"
+                  role="radio"
+                  aria-checked={sensitivity === lvl}
                   onClick={() => setSensitivity(lvl)}
                   className={`p-2.5 rounded-xl border text-center capitalize transition ${
                     sensitivity === lvl

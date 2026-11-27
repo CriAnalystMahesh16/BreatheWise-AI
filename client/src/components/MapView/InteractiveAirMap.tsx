@@ -44,7 +44,7 @@ export const InteractiveAirMap: React.FC<InteractiveAirMapProps> = ({
             </h3>
           </div>
           <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-            Geographic pin: {currentLat.toFixed(4)}° N, {currentLng.toFixed(4)}° W
+            Geographic pin: {Math.abs(currentLat).toFixed(4)}° {currentLat >= 0 ? 'N' : 'S'}, {Math.abs(currentLng).toFixed(4)}° {currentLng >= 0 ? 'E' : 'W'}
           </p>
         </div>
 

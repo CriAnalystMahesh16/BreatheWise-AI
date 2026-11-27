@@ -116,7 +116,7 @@ export const ChatAssistant: React.FC<ChatAssistantProps> = ({
       </div>
 
       {/* Message Stream */}
-      <div className="flex-1 overflow-y-auto py-4 space-y-4 pr-1 scrollbar-thin" aria-live="polite">
+      <div className="flex-1 overflow-y-auto py-4 space-y-4 pr-1 scrollbar-thin" role="log" aria-label="Respiratory health chat conversation" aria-live="polite">
         {messages.map((m) => {
           const isUser = m.role === 'user';
           return (

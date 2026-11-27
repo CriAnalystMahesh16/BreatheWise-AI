@@ -7,10 +7,47 @@ export function sanitizeText(input: string, maxLength = 500): string {
     const code = char.charCodeAt(0);
     return (code >= 32 && code !== 127) || code === 10 || code === 13 || code === 9;
   }).join('');
-  // Strip potential script or HTML tags
-  clean = clean.replace(/<[^>]*>?/gm, '');
+  // Strip entire script and style blocks including their contents
+  clean = clean.replace(/<script\b[^<]*(?:(?!<\/script>)<[^<]*)*<\/script>/gi, '');
+  clean = clean.replace(/<style\b[^<]*(?:(?!<\/style>)<[^<]*)*<\/style>/gi, '');
+  // Strip any remaining HTML tags and dangerous schemes
+  clean = clean.replace(/<[^>]+>/g, '');
+  clean = clean.replace(/javascript:/gi, '');
+  clean = clean.replace(/data:text\/html/gi, '');
+
   // Trim and clamp length
   return clean.trim().slice(0, maxLength);
+}
+
+/**
+ * Deep-sanitizes input objects against Prototype Pollution, NoSQL injection operators,
+ * and malicious parameter injections.
+ */
+export function sanitizeObject<T>(input: T): T {
+  if (input === null || typeof input !== 'object') {
+    if (typeof input === 'string') {
+      return sanitizeText(input) as unknown as T;
+    }
+    return input;
+  }
+
+  if (Array.isArray(input)) {
+    return input.map(sanitizeObject) as unknown as T;
+  }
+
+  const cleanObj: Record<string, unknown> = {};
+  for (const [key, value] of Object.entries(input)) {
+    // Guard against prototype pollution
+    if (key === '__proto__' || key === 'constructor' || key === 'prototype') {
+      continue;
+    }
+    // Guard against NoSQL operator injection ($where, $gt, etc.)
+    if (key.startsWith('$')) {
+      continue;
+    }
+    cleanObj[key] = sanitizeObject(value);
+  }
+  return cleanObj as T;
 }
 
 export const locationQuerySchema = z.object({
