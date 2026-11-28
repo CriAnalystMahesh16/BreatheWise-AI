@@ -28,12 +28,13 @@
 2. [Problem Statement](#-problem-statement)
 3. [Approach and Logic](#-approach-and-logic)
 4. [How the Solution Works](#-how-the-solution-works)
-5. [Assumptions Made](#-assumptions-made)
-6. [Key Features](#-key-features)
-7. [System Architecture](#-system-architecture)
-8. [Evaluation Focus Areas](#-evaluation-focus-areas)
-9. [Installation and Setup](#-installation-and-setup)
-10. [Project Structure](#-project-structure)
+5. [Google Services Ecosystem](#-google-services-ecosystem)
+6. [Assumptions Made](#-assumptions-made)
+7. [Key Features](#-key-features)
+8. [System Architecture](#-system-architecture)
+9. [Evaluation Focus Areas](#-evaluation-focus-areas)
+10. [Installation and Setup](#-installation-and-setup)
+11. [Project Structure](#-project-structure)
 
 ---
 
@@ -91,6 +92,21 @@ $$\text{Inhaled Dose } (\mu g) = PM_{2.5} \times \frac{\text{Ventilation (L/min)
 4. **AI Health Guidance**:
    * `PersonalizedPlanView` generates a 4-window daily schedule tailored to the user's `ProfileModal` configuration.
    * `ChatAssistant` provides interactive Q&A with live respiratory distress triage.
+
+---
+
+## ☁️ Google Services Ecosystem
+
+BreatheWise AI is built natively on **6 Google Cloud, AI, Maps, and Firebase services**, with transparent live-vs-fallback disclosure:
+
+| Google Service | Purpose in BreatheWise AI | Implementation File |
+| :--- | :--- | :--- |
+| **Google Gemini 1.5 Flash** (`@google/genai`) | Synthesizes user health profiles with live pollutant telemetry to generate structured 4-window daily plans and powers the conversational respiratory copilot. | [`server/src/services/geminiService.ts`](file:///d:/Breathai/server/src/services/geminiService.ts) |
+| **Google Maps Air Quality API** (`airquality.googleapis.com/v1`) | Fetches hyper-local Universal AQI, 6 pollutant concentrations ($PM_{2.5}, PM_{10}, O_3, NO_2, SO_2, CO$), health advisories, and 24-hour forecasts. | [`server/src/services/googleAirQualityService.ts`](file:///d:/Breathai/server/src/services/googleAirQualityService.ts) |
+| **Google Maps Geocoding API** (`maps.googleapis.com`) | Resolves city names, landmarks, and 6-digit Indian PIN codes to precise geographic coordinates with reverse geocoding support. | [`server/src/services/googleGeocodingService.ts`](file:///d:/Breathai/server/src/services/googleGeocodingService.ts) |
+| **Google Firebase Hosting** | Serves the production React 18 SPA over global CDN with enterprise HTTP security headers (strict CSP, HSTS, `X-Frame-Options: DENY`). | [`firebase.json`](file:///d:/Breathai/firebase.json) |
+| **Google Cloud Firestore** | Secures user respiratory profiles, saved monitoring locations, and saved Gemini daily plans using owner-only security rules. | [`firestore.rules`](file:///d:/Breathai/firestore.rules) |
+| **Google Cloud Run** | Multi-stage Docker container packaging the Express + TypeScript API server for serverless auto-scaling deployment. | [`Dockerfile`](file:///d:/Breathai/Dockerfile) |
 
 ---
 
