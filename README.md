@@ -6,8 +6,9 @@
 
 ---
 
-### 🚀 Submission Links
+### 🚀 Submission Links & Creator
 
+* 👤 **Creator & Author**: **Mahesh Waghmode**
 * 🌐 **Live Deployed Application**: [https://breathewise-ai-2026.web.app](https://breathewise-ai-2026.web.app)
 * 💻 **Public GitHub Repository**: [https://github.com/CriAnalystMahesh16/BreatheWise-AI](https://github.com/CriAnalystMahesh16/BreatheWise-AI)
 
@@ -230,8 +231,9 @@ BreatheWise-AI/
 
 ---
 
-### 🌐 Links
+### 🌐 Links & Creator
 
+* **Creator**: **Mahesh Waghmode**
 * **Live Application**: [https://breathewise-ai-2026.web.app](https://breathewise-ai-2026.web.app)
 * **GitHub Repository**: [https://github.com/CriAnalystMahesh16/BreatheWise-AI](https://github.com/CriAnalystMahesh16/BreatheWise-AI)
 * **License**: MIT

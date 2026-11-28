@@ -49,7 +49,7 @@ export const Footer: React.FC = () => {
 
         {/* Copyright & Signoff */}
         <div className="pt-4 border-t border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px]">
-          <span>© 2026 BreatheWise AI Team. Built with Google Cloud & Gemini.</span>
+          <span>© 2026 Mahesh Waghmode — BreatheWise AI. Built with Google Cloud & Gemini.</span>
           <span className="flex items-center gap-1">
             Engineered with <Heart className="w-3.5 h-3.5 text-rose-500 fill-rose-500" /> for global public respiratory wellness.
           </span>

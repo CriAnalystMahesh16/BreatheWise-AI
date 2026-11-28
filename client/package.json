@@ -1,6 +1,7 @@
 {
   "name": "breathewise-client",
   "version": "1.0.0",
+  "author": "Mahesh Waghmode",
   "private": true,
   "type": "module",
   "scripts": {

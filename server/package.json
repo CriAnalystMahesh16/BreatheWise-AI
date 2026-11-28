@@ -2,6 +2,7 @@
   "name": "breathewise-server",
   "version": "1.0.0",
   "description": "BreatheWise AI Backend API with Google Maps & Gemini Integrations",
+  "author": "Mahesh Waghmode",
   "private": true,
   "type": "module",
   "main": "dist/server.js",
