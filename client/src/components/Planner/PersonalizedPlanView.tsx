@@ -71,9 +71,9 @@ export const PersonalizedPlanView: React.FC<PersonalizedPlanViewProps> = ({
         <div>
           <div className="flex items-center gap-2">
             <Sparkles className="w-6 h-6 text-purple-600 dark:text-purple-400" aria-hidden="true" />
-            <h3 id="plan-heading" className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">
+            <h2 id="plan-heading" className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">
               Gemini AI Personalized Daily Health Plan
-            </h3>
+            </h2>
           </div>
           <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
             Real-time environmental synthesis customized to your personal respiratory sensitivity profile
@@ -131,9 +131,9 @@ export const PersonalizedPlanView: React.FC<PersonalizedPlanViewProps> = ({
           {/* Personalized Specific Warnings */}
           {plan.personalizedWarnings.length > 0 && (
             <div>
-              <h4 className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">
+              <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">
                 Personalized Risk Alerts for Your Profile
-              </h4>
+              </h3>
               <div className="space-y-2">
                 {plan.personalizedWarnings.map((warning, idx) => (
                   <div
@@ -150,9 +150,9 @@ export const PersonalizedPlanView: React.FC<PersonalizedPlanViewProps> = ({
 
           {/* Hourly Activity Windows */}
           <div>
-            <h4 className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2.5">
+            <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2.5">
               Targeted Daily Activity Windows
-            </h4>
+            </h3>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
               {plan.hourlySchedule.map((item, idx) => (
                 <div

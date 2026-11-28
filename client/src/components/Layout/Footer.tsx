@@ -18,7 +18,7 @@ export const Footer: React.FC = () => {
           </div>
 
           <div>
-            <h5 className="font-semibold text-slate-900 dark:text-white mb-2">Google Technologies</h5>
+            <h2 className="font-semibold text-slate-900 dark:text-white mb-2 text-xs">Google Technologies</h2>
             <ul className="space-y-1 text-[11px]">
               <li>• Google Maps Platform Air Quality API</li>
               <li>• Google Maps Geocoding API</li>
@@ -28,7 +28,7 @@ export const Footer: React.FC = () => {
           </div>
 
           <div>
-            <h5 className="font-semibold text-slate-900 dark:text-white mb-2">Standards & Security</h5>
+            <h2 className="font-semibold text-slate-900 dark:text-white mb-2 text-xs">Standards & Security</h2>
             <ul className="space-y-1 text-[11px]">
               <li>• WCAG 2.2 Level AA Accessible</li>
               <li>• Strict Server-Side Key Isolation</li>

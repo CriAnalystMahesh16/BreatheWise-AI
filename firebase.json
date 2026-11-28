@@ -15,7 +15,7 @@
         "headers": [
           {
             "key": "Content-Security-Policy",
-            "value": "default-src 'self'; script-src 'self' 'unsafe-inline' https://apis.google.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https://*.googleapis.com https://*.gstatic.com https://*.tile.openstreetmap.org https://tile.openstreetmap.org; connect-src 'self' https://breathewise-ai-2026.web.app https://airquality.googleapis.com https://maps.googleapis.com https://generativelanguage.googleapis.com https://nominatim.openstreetmap.org; frame-ancestors 'none'; form-action 'self'; base-uri 'self'; object-src 'none'"
+            "value": "default-src 'self'; script-src 'self' https://apis.google.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https://*.googleapis.com https://*.gstatic.com https://*.tile.openstreetmap.org https://tile.openstreetmap.org; connect-src 'self' https://breathewise-ai-2026.web.app https://airquality.googleapis.com https://maps.googleapis.com https://generativelanguage.googleapis.com https://nominatim.openstreetmap.org; frame-ancestors 'none'; form-action 'self'; base-uri 'self'; object-src 'none'"
           },
           {
             "key": "X-Content-Type-Options",

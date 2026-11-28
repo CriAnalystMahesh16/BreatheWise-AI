@@ -13,6 +13,10 @@ const __dirname = path.dirname(__filename);
 export function createApp(): Express {
   const app = express();
 
+  // Reverse proxy & fingerprinting hardening for Cloud Run / Firebase Hosting
+  app.set('trust proxy', 1);
+  app.disable('x-powered-by');
+
   // Security Headers via Helmet
   app.use(
     helmet({

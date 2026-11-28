@@ -39,9 +39,9 @@ export const InteractiveAirMap: React.FC<InteractiveAirMapProps> = ({
         <div>
           <div className="flex items-center gap-2">
             <Compass className="w-5 h-5 text-teal-600 dark:text-teal-400" aria-hidden="true" />
-            <h3 id="map-heading" className="text-xl font-bold text-slate-900 dark:text-white">
+            <h2 id="map-heading" className="text-xl font-bold text-slate-900 dark:text-white">
               Google Maps Air Quality Coordinate Context
-            </h3>
+            </h2>
           </div>
           <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
             Geographic pin: {Math.abs(currentLat).toFixed(4)}° {currentLat >= 0 ? 'N' : 'S'}, {Math.abs(currentLng).toFixed(4)}° {currentLng >= 0 ? 'E' : 'W'}

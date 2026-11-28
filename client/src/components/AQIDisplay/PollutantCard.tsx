@@ -27,10 +27,10 @@ export const PollutantCard: React.FC<PollutantCardProps> = ({ pollutants }) => {
     <section className="mt-6" aria-labelledby="pollutants-heading">
       <div className="flex items-center justify-between mb-4">
         <div>
-          <h3 id="pollutants-heading" className="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
+          <h2 id="pollutants-heading" className="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
             <Info className="w-5 h-5 text-teal-600 dark:text-teal-400" aria-hidden="true" />
             Key Atmospheric Pollutant Concentrations
-          </h3>
+          </h2>
           <p className="text-xs text-slate-500 dark:text-slate-400">
             Real-time pollutant breakdown per Google Maps Air Quality platform
           </p>

@@ -11,6 +11,7 @@ import { PersonalizedPlanView } from './components/Planner/PersonalizedPlanView'
 import { ChatAssistant } from './components/Assistant/ChatAssistant';
 import { ProfileModal } from './components/HealthProfile/ProfileModal';
 import { Footer } from './components/Layout/Footer';
+import { ErrorBoundary } from './components/Layout/ErrorBoundary';
 import { useGeolocation, getDefaultLocation } from './hooks/useGeolocation';
 import { useHealthProfile } from './hooks/useHealthProfile';
 import { useAirQuality } from './hooks/useAirQuality';
@@ -105,23 +106,24 @@ export const App: React.FC = () => {
       />
 
       <main id="main-content" className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8" role="main">
+        <ErrorBoundary>
         {loading && !current ? (
           <div className="py-24 flex flex-col items-center justify-center text-center" aria-live="polite">
             <div className="w-16 h-16 rounded-2xl bg-teal-100 dark:bg-teal-950/70 text-teal-600 dark:text-teal-400 flex items-center justify-center animate-spin mb-4">
-              <RefreshCw className="w-8 h-8" />
+              <RefreshCw className="w-8 h-8" aria-hidden="true" />
             </div>
-            <h2 className="text-xl font-bold text-slate-800 dark:text-slate-200">
+            <h1 className="text-xl font-bold text-slate-800 dark:text-slate-200">
               Fetching Real-Time Atmospheric Conditions...
-            </h2>
+            </h1>
             <p className="text-sm text-slate-500 dark:text-slate-400 mt-1 max-w-sm">
               Querying Google Maps Air Quality API with coordinate caching and sensitivity analysis.
             </p>
           </div>
         ) : error ? (
           <div className="p-6 rounded-3xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800 text-rose-800 dark:text-rose-200 flex items-start gap-3 my-8" role="alert">
-            <AlertCircle className="w-6 h-6 shrink-0 mt-0.5" />
+            <AlertCircle className="w-6 h-6 shrink-0 mt-0.5" aria-hidden="true" />
             <div>
-              <h3 className="font-bold text-base">Air Quality Fetch Error</h3>
+              <h1 className="font-bold text-base">Air Quality Fetch Error</h1>
               <p className="text-sm mt-1">{error}</p>
               <button
                 onClick={refetch}
@@ -181,6 +183,7 @@ export const App: React.FC = () => {
             />
           </div>
         ) : null}
+        </ErrorBoundary>
       </main>
 
       <Footer />

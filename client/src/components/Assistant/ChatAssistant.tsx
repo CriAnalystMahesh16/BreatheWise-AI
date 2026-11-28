@@ -101,9 +101,9 @@ export const ChatAssistant: React.FC<ChatAssistantProps> = ({
         <div>
           <div className="flex items-center gap-2">
             <Bot className="w-6 h-6 text-teal-600 dark:text-teal-400" aria-hidden="true" />
-            <h3 id="chat-heading" className="text-xl font-bold text-slate-900 dark:text-white">
+            <h2 id="chat-heading" className="text-xl font-bold text-slate-900 dark:text-white">
               BreatheWise Conversational Health Assistant
-            </h3>
+            </h2>
           </div>
           <p className="text-xs text-slate-500 dark:text-slate-400">
             Powered by Google Gemini 1.5 Flash • Context: {locationName} (AQI {currentAqi})
